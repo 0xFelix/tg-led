@@ -20,7 +20,7 @@ GOLANGCI_LINT ?= $(LOCALBIN)/golangci-lint
 
 .PHONY: lint
 lint:
-	test -s $(GOLANGCI_LINT) || curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(LOCALBIN)
+	test -s $(GOLANGCI_LINT) || curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/main/install.sh | sh -s -- -b $(LOCALBIN)
 	CGO_ENABLED=0 $(GOLANGCI_LINT) run --timeout 5m
 
 GOFUMPT ?= $(LOCALBIN)/gofumpt

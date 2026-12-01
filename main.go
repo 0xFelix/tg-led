@@ -216,6 +216,7 @@ func (c *tgLed) login() error {
 		Password: c.password,
 		Nonce:    c.sessionID,
 	}
+	//nolint:gosec // The device expects the password, it is encrypted before sending
 	loginDataBytes, err := json.Marshal(loginData)
 	if err != nil {
 		return err
@@ -248,7 +249,7 @@ func (c *tgLed) login() error {
 		return err
 	}
 
-	nonce, err := c.cipher.Open(nil, c.ccmNonce, data, []byte(("nonce")))
+	nonce, err := c.cipher.Open(nil, c.ccmNonce, data, []byte("nonce"))
 	if err != nil {
 		return err
 	}
